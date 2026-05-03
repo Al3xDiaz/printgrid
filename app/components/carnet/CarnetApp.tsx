@@ -6,6 +6,7 @@ import CarnetDocument from "./CarnetDocument";
 export default function CarnetApp() {
   const [imageUrl, setImageUrl] = useState<string>("");
   const [showCutLines, setShowCutLines] = useState(true);
+  const [imageFit, setImageFit] = useState<"contain" | "cover">("cover");
   const [dragging, setDragging] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -42,7 +43,7 @@ export default function CarnetApp() {
           <div>
             <h1 className="text-xl font-bold text-gray-900">Fotos Carnet</h1>
             <p className="text-sm text-gray-500 mt-1">
-              6 fotos (3.5 × 4.5 cm) en papel fotográfico 4×6 — estándar Honduras
+              6 fotos (1.1″ × 1.5″) en distribución 3 × 2 — formato vertical
             </p>
           </div>
 
@@ -103,11 +104,11 @@ export default function CarnetApp() {
                   <div className="space-y-3 text-sm">
                     <div className="flex justify-between">
                       <span className="text-gray-500">Distribución</span>
-                      <span className="font-medium text-gray-800">2 col × 3 filas (6 fotos)</span>
+                      <span className="font-medium text-gray-800">3 col × 2 filas (6 fotos)</span>
                     </div>
                     <div className="flex justify-between">
                       <span className="text-gray-500">Tamaño por foto</span>
-                      <span className="font-medium text-gray-800">3.5 × 4.5 cm</span>
+                      <span className="font-medium text-gray-800">1.1″ × 1.5″</span>
                     </div>
                     <div className="flex justify-between">
                       <span className="text-gray-500">Papel</span>
@@ -115,25 +116,50 @@ export default function CarnetApp() {
                     </div>
                   </div>
 
-                  <div className="flex items-center justify-between pt-1 border-t border-gray-100">
-                    <div>
-                      <span className="text-sm font-medium text-gray-700">Líneas de corte</span>
-                      <p className="text-xs text-gray-400">Guía para separar las fotos</p>
-                    </div>
-                    <button
-                      onClick={() => setShowCutLines((v) => !v)}
-                      className={[
-                        "relative inline-flex h-6 w-11 items-center rounded-full transition-colors border-2",
-                        showCutLines ? "bg-blue-500 border-blue-500" : "bg-gray-200 border-gray-200",
-                      ].join(" ")}
-                    >
-                      <span
+                  <div className="space-y-3 pt-1 border-t border-gray-100">
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <span className="text-sm font-medium text-gray-700">Líneas de corte</span>
+                        <p className="text-xs text-gray-400">Guía para separar las fotos</p>
+                      </div>
+                      <button
+                        onClick={() => setShowCutLines((v) => !v)}
                         className={[
-                          "inline-block h-4 w-4 transform rounded-full bg-white transition-transform shadow-sm",
-                          showCutLines ? "translate-x-6" : "translate-x-1",
+                          "relative inline-flex h-6 w-11 items-center rounded-full transition-colors border-2",
+                          showCutLines ? "bg-blue-500 border-blue-500" : "bg-gray-200 border-gray-200",
                         ].join(" ")}
-                      />
-                    </button>
+                      >
+                        <span
+                          className={[
+                            "inline-block h-4 w-4 transform rounded-full bg-white transition-transform shadow-sm",
+                            showCutLines ? "translate-x-6" : "translate-x-1",
+                          ].join(" ")}
+                        />
+                      </button>
+                    </div>
+
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <span className="text-sm font-medium text-gray-700">Rellenar espacio</span>
+                        <p className="text-xs text-gray-400">
+                          {imageFit === "cover" ? "Recorta para llenar la celda" : "Muestra la imagen completa"}
+                        </p>
+                      </div>
+                      <button
+                        onClick={() => setImageFit((v) => (v === "cover" ? "contain" : "cover"))}
+                        className={[
+                          "relative inline-flex h-6 w-11 items-center rounded-full transition-colors border-2",
+                          imageFit === "cover" ? "bg-blue-500 border-blue-500" : "bg-gray-200 border-gray-200",
+                        ].join(" ")}
+                      >
+                        <span
+                          className={[
+                            "inline-block h-4 w-4 transform rounded-full bg-white transition-transform shadow-sm",
+                            imageFit === "cover" ? "translate-x-6" : "translate-x-1",
+                          ].join(" ")}
+                        />
+                      </button>
+                    </div>
                   </div>
                 </div>
 
@@ -158,9 +184,9 @@ export default function CarnetApp() {
                 <p className="text-sm font-semibold text-gray-700">Vista previa</p>
                 <div
                   className="shadow-md rounded overflow-hidden"
-                  style={{ aspectRatio: "10.16 / 15.24", maxWidth: "240px" }}
+                  style={{ aspectRatio: "4 / 6", maxWidth: "240px" }}
                 >
-                  <CarnetDocument imageUrl={imageUrl} showCutLines={showCutLines} />
+                  <CarnetDocument imageUrl={imageUrl} showCutLines={showCutLines} imageFit={imageFit} />
                 </div>
               </div>
             </div>
@@ -176,7 +202,7 @@ export default function CarnetApp() {
 
       {/* Print-only document */}
       <div className="print-only hidden">
-        <CarnetDocument imageUrl={imageUrl} showCutLines={showCutLines} />
+        <CarnetDocument imageUrl={imageUrl} showCutLines={showCutLines} imageFit={imageFit} />
       </div>
     </>
   );

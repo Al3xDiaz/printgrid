@@ -69,7 +69,7 @@ export default function ImageUploader({ images, onAdd, onRemove, onClear, onReor
   };
 
   return (
-    <div className="space-y-4">
+    <div className={images.length > 0 ? "grid grid-cols-1 lg:grid-cols-2 gap-6 items-start" : ""}>
       <div
         onDragOver={(e) => { e.preventDefault(); setDragging(true); }}
         onDragLeave={() => setDragging(false)}
@@ -116,7 +116,7 @@ export default function ImageUploader({ images, onAdd, onRemove, onClear, onReor
             </button>
           </div>
 
-          <div className="grid grid-cols-4 sm:grid-cols-6 md:grid-cols-8 gap-2">
+          <div className="grid grid-cols-4 sm:grid-cols-5 md:grid-cols-6 gap-2">
             {images.map((img) => (
               <div
                 key={img.id}

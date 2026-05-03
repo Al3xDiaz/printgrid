@@ -44,7 +44,7 @@ const TOOLS = [
     title: "Documentos",
     description: "Cartas de renuncia, presentación, recomendación y más. Completá y listo para imprimir.",
     href: "/documentos",
-    available: false,
+    available: true,
     icon: (
       <svg className="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.6}

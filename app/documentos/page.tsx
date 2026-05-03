@@ -5,21 +5,19 @@ const DOCUMENT_TYPES = [
     title: "Carta de renuncia",
     desc: "Plantilla formal para presentar tu renuncia de manera profesional.",
     icon: "📄",
+    href: "/documentos/renuncia",
   },
   {
     title: "Carta de presentación",
     desc: "Para acompañar tu CV en una solicitud de empleo.",
     icon: "✉️",
+    href: "/documentos/presentacion",
   },
   {
     title: "Carta de recomendación",
     desc: "Plantilla para avalar las capacidades de otra persona.",
     icon: "⭐",
-  },
-  {
-    title: "Constancia de trabajo",
-    desc: "Documento que acredita la relación laboral con una empresa.",
-    icon: "🏢",
+    href: "/documentos/recomendacion",
   },
 ];
 
@@ -34,7 +32,6 @@ export default function DocumentosPage() {
           </svg>
         </div>
         <h1 className="text-2xl font-bold text-gray-900">Documentos</h1>
-        <p className="text-gray-500 font-medium">Próximamente</p>
         <p className="text-gray-400 text-sm max-w-sm mx-auto">
           Plantillas de cartas y documentos formales listos para completar e imprimir.
         </p>
@@ -42,23 +39,24 @@ export default function DocumentosPage() {
 
       <div className="space-y-3">
         <p className="text-xs font-semibold text-gray-400 uppercase tracking-wide">
-          Plantillas planeadas
+          Plantillas disponibles
         </p>
         <div className="grid gap-3">
-          {DOCUMENT_TYPES.map(({ title, desc, icon }) => (
-            <div
+          {DOCUMENT_TYPES.map(({ title, desc, icon, href }) => (
+            <Link
               key={title}
-              className="flex items-start gap-4 bg-white border border-gray-200 rounded-xl p-4 opacity-60"
+              href={href}
+              className="flex items-start gap-4 bg-white border border-gray-200 rounded-xl p-4 hover:border-blue-300 hover:shadow-sm transition-all group"
             >
               <span className="text-2xl">{icon}</span>
-              <div>
-                <p className="font-medium text-gray-700">{title}</p>
+              <div className="flex-1">
+                <p className="font-medium text-gray-800 group-hover:text-blue-600 transition-colors">{title}</p>
                 <p className="text-sm text-gray-400">{desc}</p>
               </div>
-              <span className="ml-auto text-xs bg-gray-100 text-gray-400 px-2 py-1 rounded-full shrink-0 self-start">
-                Próximo
-              </span>
-            </div>
+              <svg className="w-4 h-4 text-gray-300 group-hover:text-blue-400 transition-colors self-center shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+              </svg>
+            </Link>
           ))}
         </div>
       </div>

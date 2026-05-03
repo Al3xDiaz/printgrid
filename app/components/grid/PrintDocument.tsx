@@ -98,55 +98,67 @@ export default function PrintDocument({ images, settings }: Props) {
 
   return (
     <div id="print-document">
-      {pages.map((pageImages, pageIdx) => (
-        <div
-          key={pageIdx}
-          className="print-page"
-          style={{
-            width: "100%",
-            aspectRatio,
-            display: "grid",
-            gridTemplateColumns: `repeat(${cols}, 1fr)`,
-            gridTemplateRows: `repeat(${rows}, 1fr)`,
-            gap: 0,
-            border: showBorder ? "1px solid #d1d5db" : "none",
-            overflow: "hidden",
-            boxSizing: "border-box",
-            background: "#fff",
-          }}
-        >
-          {Array.from({ length: settings.imagesPerPage }, (_, cellIdx) => {
-            const img = pageImages[cellIdx];
-            return (
+      {pages.map((pageImages, pageIdx) => {
+        const imageRows: UploadedImage[][] = [];
+        for (let r = 0; r < rows; r++) {
+          const rowImgs = pageImages.slice(r * cols, (r + 1) * cols);
+          if (rowImgs.length > 0) imageRows.push(rowImgs);
+        }
+
+        return (
+          <div
+            key={pageIdx}
+            className="print-page"
+            style={{
+              width: "100%",
+              aspectRatio,
+              display: "flex",
+              flexDirection: "column",
+              border: showBorder ? "1px solid #d1d5db" : "none",
+              overflow: "hidden",
+              boxSizing: "border-box",
+              background: "#fff",
+            }}
+          >
+            {imageRows.map((rowImages, rowIdx) => (
               <div
-                key={cellIdx}
+                key={rowIdx}
                 style={{
-                  border: cellBorder,
-                  overflow: "hidden",
+                  flex: 1,
                   display: "flex",
-                  alignItems: "center",
                   justifyContent: "center",
-                  background: img ? "#fff" : "#f9fafb",
                 }}
               >
-                {img ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img
-                    src={img.url}
-                    alt={img.name}
+                {rowImages.map((img, colIdx) => (
+                  <div
+                    key={colIdx}
                     style={{
-                      width: "100%",
-                      height: "100%",
-                      objectFit: imageFit,
-                      display: "block",
+                      width: `${100 / cols}%`,
+                      border: cellBorder,
+                      overflow: "hidden",
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
                     }}
-                  />
-                ) : null}
+                  >
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={img.url}
+                      alt={img.name}
+                      style={{
+                        width: "100%",
+                        height: "100%",
+                        objectFit: imageFit,
+                        display: "block",
+                      }}
+                    />
+                  </div>
+                ))}
               </div>
-            );
-          })}
-        </div>
-      ))}
+            ))}
+          </div>
+        );
+      })}
     </div>
   );
 }
